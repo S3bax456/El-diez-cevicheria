@@ -7,14 +7,14 @@ import { DEFAULT_MENU_DATA } from './data/menuData';
 // ==========================================
 // 📋 CONFIGURACIÓN DE LA PLANTILLA DEL MENÚ
 // ==========================================
-const RESTAURANTE_NAME = "Snack Tutti Frutti";
-const RESTAURANTE_SLOGAN = "Snack y Juguería Tropical";
-const WHATSAPP_NUMBER = "51942661467"; // Reemplaza con tu número de WhatsApp con código de país
-const FACEBOOK_URL = "";
-const MAPS_URL = "https://www.google.com/maps/search/?api=1&query=Puesto+E16+-+Interior+Mercado+2+-+Tarapoto";
-const LOGO_FOOTER_PATH = "/logo_tutti_frutti.png"; // Reemplaza con la ruta de tu logo en public/
-const BANNER_PATH = "/tropical_banner.png"; // Reemplaza con la ruta de tu banner en public/
-const MARQUEE_TEXT = "🍓 JUGOS FRESCOS Y NATURALES • 🌴 SABOR TROPICAL DESDE TARAPOTO • ¡PRUEBA NUESTROS ANTOJITOS DE LA SELVA! 🍍🍹 • ";
+const RESTAURANTE_NAME = "El Diez Cevichería Criollo";
+const RESTAURANTE_SLOGAN = "Cevichería Criollo";
+const WHATSAPP_NUMBER = "51947036300"; // Reemplaza con tu número de WhatsApp con código de país (ej: 51 para Perú)
+const FACEBOOK_URL = "https://www.facebook.com/CEVICHERIAEL10";
+const MAPS_URL = "https://maps.google.com/?q=Av.+Universitaria+3144,+Los+Olivos";
+const LOGO_FOOTER_PATH = "/logo.jpg"; // Reemplaza con la ruta de tu logo en public/ (ej: /logo.png)
+const BANNER_PATH = "/banner.jpg"; // Reemplaza con la ruta de tu banner en public/ (ej: /banner.png)
+const MARQUEE_TEXT = "🌊 LA VERDADERA SAZÓN CRIOLLA • CEVICHES, CHAUFAS Y MÁS • ¡PIDE TU ANTOJO MARINO HOY! 🐟🍋 ";
 // ==========================================
 
 // Mapa de imágenes locales por defecto para platos conocidos (vacío por defecto para la plantilla)
@@ -245,10 +245,9 @@ export default function App() {
 
   return (
     <div className="max-w-md mx-auto bg-white min-h-screen relative shadow-2xl overflow-hidden flex flex-col font-sans">
-      <header className="sticky top-0 bg-white/95 backdrop-blur-md z-50 px-5 py-4 flex justify-between items-center border-b border-gray-100">
-        <div className="flex flex-col items-start">
-          <h1 className="font-title text-[28px] text-primary leading-none tracking-wide">{RESTAURANTE_NAME}</h1>
-          <span className="font-slogan text-[11px] text-secondary font-bold tracking-wider mt-0.5">{RESTAURANTE_SLOGAN}</span>
+      <header className="sticky top-0 bg-white/95 backdrop-blur-md z-50 px-5 py-3 flex justify-between items-center border-b border-gray-100">
+        <div className="flex items-center">
+          <img src="/logo.jpg" alt={RESTAURANTE_NAME} className="h-20 w-auto object-contain" />
         </div>
         <div className="flex items-center gap-2">
           {FACEBOOK_URL && (
@@ -309,16 +308,22 @@ export default function App() {
         >
           <div className="absolute inset-0 shimmer opacity-30 mix-blend-overlay"></div>
           <Gift size={18} className="animate-bounce shrink-0" />
-          <span>¡Ponle sabor y color a tu cumpleaños! 🍓 <span className="text-yellow-100 font-black underline">Regístrate aquí</span> y llévate un batido Tutti Frutti de cortesía para celebrar de forma tropical. 🥤🎁</span>
+          <span>¡Celebra tu día con la mejor sazón! 🥳 <span className="text-yellow-100 font-black underline">Regístrate aquí</span> y llévate una cortesía marina por tu cumpleaños. 🎁</span>
         </motion.button>
       </div>
 
       <div className="px-5 pt-4 pb-3">
-        <div className="relative w-full rounded-3xl overflow-hidden shadow-xl aspect-[2/1] bg-gradient-to-br from-primary/10 to-secondary/15 flex flex-col items-center justify-center text-center p-4 border border-dashed border-primary/20">
-          <p className="font-dish font-bold text-primary text-sm uppercase tracking-wider">
-            aca va a imagen
-          </p>
-        </div>
+        {BANNER_PATH ? (
+          <div className="relative w-full rounded-3xl overflow-hidden shadow-xl aspect-[2.4/1]">
+            <img src={BANNER_PATH} alt="Banner El Diez" className="w-full h-full object-cover" />
+          </div>
+        ) : (
+          <div className="relative w-full rounded-3xl overflow-hidden shadow-xl aspect-[2/1] bg-gradient-to-br from-primary/10 to-secondary/15 flex flex-col items-center justify-center text-center p-4 border border-dashed border-primary/20">
+            <p className="font-dish font-bold text-primary text-sm uppercase tracking-wider">
+              aca va a imagen
+            </p>
+          </div>
+        )}
       </div>
 
       <div className="px-5 py-3 overflow-x-auto no-scrollbar">
